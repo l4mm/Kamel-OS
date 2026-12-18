@@ -20,7 +20,6 @@ install: mykernel.bin
 mykernel.iso: mykernel.bin
 	mkdir -p iso/boot/grub
 	cp $< iso/boot/
-	echo 'set timeout=0' > iso/boot/grub/grub.cfg
 	echo 'set default=0' >> iso/boot/grub/grub.cfg
 	echo '' >> iso/boot/grub/grub.cfg
 	echo 'menuentry "My Operating System" {' >> iso/boot/grub/grub.cfg

@@ -10,24 +10,24 @@ objects = loader.o gdt.o kernel.o
 %.o: %.s
 	as ${ASPARAMS} -o $@ $<
 
-mykernel.bin: linker.ld ${objects}
+kamel-os.bin: linker.ld ${objects}
 	ld ${LDPARAMS} -T $< -o $@ ${objects}
 
-install: mykernel.bin
-	sudo cp $< /boot/mykernel.bin
+install: kamel-os.bin
+	sudo cp $< /boot/kamel-os.bin
 
 
-mykernel.iso: mykernel.bin
+kamel-os.iso: kamel-os.bin
 	mkdir -p iso/boot/grub
 	cp $< iso/boot/
 	echo 'set default=0' >> iso/boot/grub/grub.cfg
 	echo '' >> iso/boot/grub/grub.cfg
-	echo 'menuentry "My Operating System" {' >> iso/boot/grub/grub.cfg
-	echo '  multiboot /boot/mykernel.bin' >> iso/boot/grub/grub.cfg
+	echo 'menuentry "Kamel OS" {' >> iso/boot/grub/grub.cfg
+	echo '  multiboot /boot/kamel-os.bin' >> iso/boot/grub/grub.cfg
 	echo '  boot' >> iso/boot/grub/grub.cfg
 	echo '}' >> iso/boot/grub/grub.cfg
 	grub-mkrescue --output=$@ iso
 	rm -rf iso
 
-run: mykernel.iso
-	VBoxManage startvm "My Operating System" --type gui
+run: kamel-os.iso
+	VBoxManage startvm "Kamel OS" --type gui

@@ -25,7 +25,7 @@ extern "C" void callConstructors()
 
 extern "C" void kernelMain(void* multiboot_structure, uint32_t magicnumber)
 {
-    printf("Hello, world!");
+    printf("Hello! Welcome to Kamel OS :)");
 
     GlobalDescriptorTable gdt;
 
